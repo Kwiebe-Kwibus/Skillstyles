@@ -7,8 +7,8 @@
 ## Title: Skill Styles
 ## APIVersion: 101051 101052
 ## Author: |ce6202dKwiebe-Kwibus|r
-## Version: 2.0.2
-## AddOnVersion: 202
+## Version: 2.0.3
+## AddOnVersion: 203
 ## IsLibrary: false
 ## DependsOn: AbilityIconsFramework
 
