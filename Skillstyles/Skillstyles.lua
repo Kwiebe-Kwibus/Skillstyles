@@ -1,19 +1,12 @@
-local ADDON_NAME  = "Skillstyles"
-local LAM2 = LibAddonMenu2
-
-local SAVEDVARS_VERSION = 1
-local DEFAULTS = {
-	resolutionChoice = "256", -- "64", "128", "256"
-}
-
-local SkillStyles_SV = nil
+local ADDON_NAME = "Skillstyles"
 
 local function GetIconsResolution()
-	local choice = SkillStyles_SV and tostring(SkillStyles_SV.resolutionChoice)
-	if choice == "64" or choice == "128" or choice == "256" then
-		return choice
+	local settings = AbilityIconsFramework and AbilityIconsFramework.GetSettings and AbilityIconsFramework.GetSettings()
+	local res = settings and tostring(settings.resolution)
+	if res == "64" or res == "128" or res == "256" then
+		return res
 	end
-	return DEFAULTS.resolutionChoice
+	return "256"
 end
 
 local function GetAddOnIconsPath()
@@ -281,45 +274,6 @@ local ADDON_ICONS = {
 
 }
 
-local function InitializeSettings()
-	SkillStyles_SV = ZO_SavedVars:NewAccountWide("SkillStyles_SavedVariables", SAVEDVARS_VERSION, nil, DEFAULTS)
-
-	if not LAM2 then return end
-
-	local panelData = {
-		type = "panel",
-		name = "Skill Styles",
-		displayName = "|cffaa00SkillStyles|r",
-		author = "|ce6202dKwiebe-Kwibus|r",
-		version = "2.0.2",
-		registerForRefresh = true,
-		registerForDefaults = true,
-	}
-
-	LAM2:RegisterAddonPanel("SkillStyles_Panel", panelData)
-
-	local optionsData = {
-		{
-			type = "dropdown",
-			name = "Icon pack resolution",
-			tooltip = "Select which resolution folder Skill Styles should use.",
-			choices = { "64", "128", "256" },
-			getFunc = function() return tostring(SkillStyles_SV.resolutionChoice) end,
-			setFunc = function(value) SkillStyles_SV.resolutionChoice = value end,
-			default = DEFAULTS.resolutionChoice,
-			warning = "Requires /reloadui to apply the changes",
-		},
-		{
-			type = "button",
-			name = "Reload UI",
-			width = "full",
-			func = function() ReloadUI("ingame") end,
-		},
-	}
-
-	LAM2:RegisterOptionControls("SkillStyles_Panel", optionsData)
-end
-
 -- Function to initialize icons
 local function InitializeIcons()
     if AbilityIconsFramework and AbilityIconsFramework.AddCustomIconPack then
@@ -335,6 +289,5 @@ end
 EVENT_MANAGER:RegisterForEvent(ADDON_NAME, EVENT_ADD_ON_LOADED, function(_, addonName)
 	if addonName ~= ADDON_NAME then return end
 	EVENT_MANAGER:UnregisterForEvent(ADDON_NAME, EVENT_ADD_ON_LOADED)
-	InitializeSettings()
 	InitializeIcons()
 end)
